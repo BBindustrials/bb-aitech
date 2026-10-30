@@ -97,7 +97,7 @@ export default function Navigation() {
                     letterSpacing: '0.5px',
                   }}
                 >
-                  BB AI TECH
+                  BB AiTech
                 </div>
                 <div
                   style={{

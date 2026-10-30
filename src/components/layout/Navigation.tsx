@@ -3,9 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navigation.css';
 
-// Drop your logo file into src/assets/logos/bb-logo.png
-// If the file isn't there yet, the component falls back to a text badge.
-import logoImg from '../../assets/logos/bb-logo.png';
+import logoImg from '../../assets/logos/logo.png'; 
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -34,7 +32,7 @@ export default function Navigation() {
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/about', label: 'About' },
-    { to: '/solutions', label: 'Projects' },   // ← renamed
+    { to: '/solutions', label: 'Projects' },
     { to: '/services', label: 'Services' },
     { to: '/industries', label: 'Industries' },
     { to: '/training', label: 'Training' },
@@ -45,18 +43,23 @@ export default function Navigation() {
   return (
     <nav className="nav">
       <div className="container nav-inner">
-        {/* ---------- Logo ---------- */}
+        {/* ---------- Logo & Text ---------- */}
         <Link to="/" className="nav-logo">
           {!logoFailed ? (
             <img
               src={logoImg}
-              alt="BB AI Tech Solutions"
+              alt="BB AiTech Solutions"
               className="nav-logo-img"
               onError={() => setLogoFailed(true)}
             />
           ) : (
             <div className="nav-logo-badge">BB</div>
           )}
+          {/* Brand Text */}
+          <div className="nav-brand-text">
+            <span className="nav-brand-name">BB AiTech</span>
+            <span className="nav-brand-sub">Solutions</span>
+          </div>
         </Link>
 
         {/* ---------- Desktop Menu ---------- */}
@@ -107,16 +110,23 @@ export default function Navigation() {
 
           <div className="nav-mobile-panel">
             <div className="nav-mobile-head">
-              {!logoFailed ? (
-                <img
-                  src={logoImg}
-                  alt="BB AI Tech Solutions"
-                  className="nav-mobile-logo-img"
-                  onError={() => setLogoFailed(true)}
-                />
-              ) : (
-                <div className="nav-logo-badge nav-logo-badge--sm">BB</div>
-              )}
+              <Link to="/" className="nav-logo" onClick={() => setIsMobileMenuOpen(false)}>
+                {!logoFailed ? (
+                  <img
+                    src={logoImg}
+                    alt="BB AiTech Solutions"
+                    className="nav-mobile-logo-img"
+                    onError={() => setLogoFailed(true)}
+                  />
+                ) : (
+                  <div className="nav-logo-badge nav-logo-badge--sm">BB</div>
+                )}
+                {/* Brand Text */}
+                <div className="nav-brand-text">
+                  <span className="nav-brand-name">BB AiTech</span>
+                  <span className="nav-brand-sub">Solutions</span>
+                </div>
+              </Link>
               <button
                 className="nav-mobile-close"
                 onClick={() => setIsMobileMenuOpen(false)}

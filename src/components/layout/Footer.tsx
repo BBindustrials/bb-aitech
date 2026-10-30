@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import './Footer.css';
 
@@ -9,6 +10,10 @@ type CSSWithVars = CSSProperties & {
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const [logoFailed, setLogoFailed] = useState(false);
+  
+  // Direct path to the public folder
+  const logoPath = "/logo.png";
 
   // Social links — icons rendered inline (SVG), color set via currentColor
   const socialLinks = [
@@ -93,9 +98,22 @@ export default function Footer() {
           {/* Brand column */}
           <div className="footer-brand">
             <Link to="/" className="footer-brand-link">
-              <div className="footer-logo">BB</div>
+              
+              {/* Logo with fallback */}
+              {!logoFailed ? (
+                <img
+                  src={logoPath}
+                  alt="BB AiTech Solutions"
+                  className="footer-logo-img"
+                  onError={() => setLogoFailed(true)}
+                  style={{ height: '40px', width: 'auto', objectFit: 'contain' }} 
+                />
+              ) : (
+                <div className="footer-logo">BB</div>
+              )}
+
               <div>
-                <div className="footer-brand-name">BB AI TECH</div>
+                <div className="footer-brand-name">BB AiTech</div>
                 <div className="footer-brand-sub">Solutions</div>
               </div>
             </Link>
@@ -217,7 +235,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="footer-bottom">
           <p>
-            © {currentYear} BB AI Tech Solutions. All rights reserved.
+            © {currentYear} BB AiTech Solutions. All rights reserved.
           </p>
           <div className="footer-bottom-links">
             <Link to="/privacy" className="footer-bottom-link">

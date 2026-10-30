@@ -64,7 +64,7 @@ export default function Blog() {
     },
     {
       id: '3',
-      title: 'Partnership: BB AI Tech + The Broadoak Schools',
+      title: 'Partnership: BB AiTech + The Broadoak Schools',
       slug: 'partnership-broadoak-schools',
       excerpt:
         'Our ongoing work with The Broadoak Schools shows what digital transformation looks like in practice.',
@@ -72,7 +72,7 @@ export default function Blog() {
       category: 'News',
       tags: ['Partnership', 'Digital Transformation', 'Education'],
       published_at: '2026-05-05',
-      author: 'BB AI Tech Solutions',
+      author: 'BB AiTech Solutions',
       content: {},
     },
     {
@@ -294,7 +294,7 @@ export default function Blog() {
                             <circle cx="12" cy="8" r="4" />
                             <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
                           </svg>
-                          {post.author || 'BB AI Tech'}
+                          {post.author || 'BB AiTech'}
                         </span>
                       </div>
 

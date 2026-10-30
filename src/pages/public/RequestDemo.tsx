@@ -171,7 +171,7 @@ export default function RequestDemo() {
 
   const openWhatsApp = () => {
     const msg = encodeURIComponent(
-      `Hi BB AI Tech — I'd like to request a demo${
+      `Hi BB AiTech — I'd like to request a demo${
         formData.product ? ` for ${formData.product}` : ''
       }.`
     );

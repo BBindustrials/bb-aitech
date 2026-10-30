@@ -56,7 +56,7 @@ export default function AdminLogin() {
             color: '#121212',
             marginBottom: '0.5rem',
           }}>
-            BB AI Tech Solutions
+            BB AiTech Solutions
           </h1>
           <p style={{ color: '#666', fontSize: '0.875rem' }}>
             Admin Dashboard Login

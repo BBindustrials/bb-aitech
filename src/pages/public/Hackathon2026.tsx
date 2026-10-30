@@ -160,7 +160,7 @@ export default function Hackathon2026() {
                   The AI Innovation Hackathon 2026 is a premier 2-day intensive event designed to 
                   foster innovation among secondary school students in Owerri. In partnership with
                   <span className="gold-italic"> NIIT Owerri</span> and
-                  <span className="gold-italic"> BB AI Tech Solutions</span>, this hackathon challenges 
+                  <span className="gold-italic"> BB AiTech Solutions</span>, this hackathon challenges 
                   students to identify real problems and build creative AI-powered or tech-based solutions.
                 </p>
                 <p style={{ marginBottom: '1rem', lineHeight: 1.7 }}>
@@ -184,7 +184,7 @@ export default function Hackathon2026() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <p><strong>The BroadOak Schools</strong> - Host</p>
                   <p><strong>NIIT Owerri</strong> - Co-organizer</p>
-                  <p><strong>BB AI Tech Solutions</strong> - Co-organizer</p>
+                  <p><strong>BB AiTech Solutions</strong> - Co-organizer</p>
                 </div>
               </div>
             </div>
@@ -525,7 +525,7 @@ export default function Hackathon2026() {
             <div className="grid grid-2" style={{ gap: '2rem' }}>
               <div className="card">
                 <h3 style={{ marginBottom: '1rem' }}>📧 For Registration & Participation</h3>
-                <p><strong>BB AI Tech Solutions</strong></p>
+                <p><strong>BB AiTech Solutions</strong></p>
                 <p>📞 <a href="tel:+2348130458020">+234 813 045 8020</a></p>
                 <p>📧 <a href="mailto:bright@bbaitech.com">bright@bbaitech.com</a></p>
                 <hr style={{ margin: '1rem 0' }} />

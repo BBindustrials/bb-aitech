@@ -15,7 +15,7 @@ export default function AdminDashboard() {
         alignItems: 'center',
       }}>
         <div>
-          <h1 style={{ fontSize: '1.5rem', margin: 0 }}>BB AI Tech Admin</h1>
+          <h1 style={{ fontSize: '1.5rem', margin: 0 }}>BB AiTech Admin</h1>
           <p style={{ fontSize: '0.875rem', margin: '0.25rem 0 0', opacity: 0.7 }}>
             Welcome back, {adminUser?.full_name || adminUser?.email}
           </p>

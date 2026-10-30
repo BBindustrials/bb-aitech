@@ -1,13 +1,13 @@
 /* =========================================================
-   Footer — clean white background, modern layout
+   Footer — black background, yellow accents
    ========================================================= */
 
 .footer {
   position: relative;
-  background: #ffffff;
-  color: #000000;
+  background: #000000; /* Changed to black */
+  color: #ffffff; /* Changed to white */
   padding: 4.5rem 0 2rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Adjusted border for dark theme */
 }
 
 /* =========================================================
@@ -39,7 +39,7 @@
 .footer-logo {
   width: 44px;
   height: 44px;
-  background: #b8860b;
+  background: #facc15; /* Changed to bright yellow */
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -47,7 +47,7 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-weight: 700;
   font-size: 1rem;
-  color: #ffffff;
+  color: #000000; /* Black text for contrast on yellow */
   letter-spacing: 0.5px;
   flex-shrink: 0;
 }
@@ -55,24 +55,26 @@
 .footer-brand-name {
   font-family: var(--font-sans, system-ui, sans-serif);
   font-weight: 600;
-  font-size: 0.95rem;
-  color: #000000;
+  font-size: 1rem; /* Slightly increased to keep balance */
+  color: #ffffff;
   letter-spacing: 0.5px;
 }
 
 .footer-brand-sub {
   font-family: var(--font-serif, Georgia, serif);
   font-style: italic;
-  font-weight: 600;
-  font-size: 0.72rem;
-  color: #b8860b;
+  font-weight: 700; /* Increased weight for better visibility */
+  font-size: 0.95rem; /* Increased from 0.72rem */
+  color: #facc15; 
+  letter-spacing: 0.12em; /* Spreads the letters out to align with the top text */
+  text-transform: capitalize; 
 }
 
 .footer-brand-desc {
   font-family: var(--font-serif, Georgia, serif);
   font-size: 0.9rem;
   line-height: 1.65;
-  color: #0a0a0a;
+  color: #d1d5db; /* Light gray for readability */
   max-width: 320px;
   margin: 0 0 1.75rem;
 }
@@ -93,9 +95,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  border: 1.5px solid rgba(0, 0, 0, 0.12);
-  color: #000000;
+  background: #111111; /* Dark background for social icons */
+  border: 1.5px solid rgba(255, 255, 255, 0.15); /* Light border */
+  color: #ffffff; /* White icon */
   transition:
     background 0.25s ease,
     color 0.25s ease,
@@ -105,15 +107,15 @@
 }
 
 .footer-social:hover {
-  background: var(--hover-color, #b8860b);
+  background: var(--hover-color, #facc15);
   color: #ffffff;
-  border-color: var(--hover-color, #b8860b);
+  border-color: var(--hover-color, #facc15);
   transform: translateY(-3px);
-  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 22px -10px rgba(250, 204, 21, 0.4);
 }
 
 .footer-social:focus-visible {
-  outline: 2px solid #b8860b;
+  outline: 2px solid #facc15;
   outline-offset: 3px;
 }
 
@@ -124,7 +126,7 @@
   min-width: 0;
 }
 
-/* First-level heading: uppercase, gold underline */
+/* First-level heading: uppercase, yellow underline */
 .footer-col-title {
   position: relative;
   font-family: var(--font-sans, system-ui, sans-serif);
@@ -132,7 +134,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #000000;
+  color: #ffffff; /* Changed to white */
   margin: 0 0 1.25rem;
   padding-bottom: 0.75rem;
 }
@@ -144,18 +146,17 @@
   bottom: 0;
   width: 28px;
   height: 2px;
-  background: #b8860b;
+  background: #facc15; /* Changed to bright yellow */
   border-radius: 2px;
 }
 
-/* Second-level heading: same column, smaller, no underline,
-   with enough top spacing to read as a new group */
+/* Second-level heading */
 .footer-col-title--sub {
   margin-top: 2rem;
   margin-bottom: 1rem;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
-  color: #0a0a0a;
+  color: #ffffff; /* Changed to white */
 }
 
 .footer-col-title--sub::after {
@@ -186,13 +187,13 @@
   font-family: var(--font-serif, Georgia, serif);
   font-size: 0.92rem;
   line-height: 1.55;
-  color: #0a0a0a;
+  color: #d1d5db; /* Light gray for normal links */
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .footer-link:hover {
-  color: #b8860b;
+  color: #facc15; /* Changed hover to bright yellow */
 }
 
 /* Contact list gets slightly more breathing room */
@@ -209,7 +210,7 @@
 }
 
 .footer-link--address:hover {
-  color: #0a0a0a; /* address isn't a link, don't gold on hover */
+  color: #d1d5db; /* Address isn't a link, don't gold on hover */
 }
 
 /* Icon badge before contact items */
@@ -220,8 +221,8 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: rgba(184, 134, 11, 0.1);
-  color: #b8860b;
+  background: rgba(250, 204, 21, 0.1); /* Yellow tint */
+  color: #facc15; /* Bright yellow icon */
   flex-shrink: 0;
   margin-top: 1px;
 }
@@ -236,14 +237,14 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding-top: 2rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Adjusted border */
 }
 
 .footer-bottom p {
   margin: 0;
   font-family: var(--font-serif, Georgia, serif);
   font-size: 0.85rem;
-  color: #0a0a0a;
+  color: #d1d5db; /* Light gray */
 }
 
 .footer-bottom-links {
@@ -254,13 +255,13 @@
 .footer-bottom-link {
   font-family: var(--font-serif, Georgia, serif);
   font-size: 0.85rem;
-  color: #0a0a0a;
+  color: #d1d5db; /* Light gray */
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .footer-bottom-link:hover {
-  color: #b8860b;
+  color: #facc15; /* Changed hover to bright yellow */
 }
 
 /* =========================================================

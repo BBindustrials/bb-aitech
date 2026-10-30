@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import './TaiwoBrightAjayi.css';
 
 // ---- Founder portrait ---------------------------------------------------
-import taiwoImage from '../../assets/team/taiwo.png';
+import taiwoImage from '../../assets/team/taiwo.jpg';
 
 // ---- Project images -----------------------------------------------------
 import digitalLiteracyImg from '../../assets/projects/graphics-design.jpeg';
@@ -32,6 +32,7 @@ import logoNysc from '../../assets/logos/nysc.png';
 import logoFuta from '../../assets/logos/futa.png';
 import logoWqu from '../../assets/logos/wqu.png';
 import logoMsme from '../../assets/logos/msme.png';
+import logoLcu from '../../assets/logos/lcu.png'
 
 // =========================================================
 // DATA
@@ -90,7 +91,7 @@ const WHAT_I_DO = [
 const EXPERIENCE = [
   {
     role: 'Founder',
-    org: 'BB AI Tech Solutions',
+    org: 'BB AiTech Solutions',
     meta: 'Oct 2025 – Present · Ekiti State, Nigeria',
     summary:
       'Founded and lead an AI/software technology company focused on building practical solutions for schools, businesses and institutions.',
@@ -189,10 +190,10 @@ const EDUCATION = [
     logo: logoWqu,
   },
   {
-    degree: 'MSc Computer Science',
-    school: 'Postgraduate studies',
+    degree: 'MSc Software Engineering',
+    school: 'Lead City University, Ibadan',
     status: 'In Progress',
-    logo: null,
+    logo: logoLcu,
   },
 ];
 
@@ -562,7 +563,7 @@ export default function TaiwoBrightAjayi() {
               </p>
               <p>
                 Today, I am building products through{' '}
-                <span className="fp-gold">BB AI Tech Solutions</span>,
+                <span className="fp-gold">BB AiTech Solutions</span>,
                 including <strong>JustCBT AI</strong>, an AI-powered assessment
                 platform designed to help schools conduct and evaluate
                 examinations more efficiently.
@@ -880,7 +881,7 @@ export default function TaiwoBrightAjayi() {
             <div className="fp-impact-role">
               <span className="fp-impact-role-label">Current Role</span>
               <span className="fp-impact-role-value">
-                Founder — BB AI Tech Solutions
+                Founder — BB AiTech Solutions
               </span>
             </div>
           </div>
@@ -1132,7 +1133,7 @@ export default function TaiwoBrightAjayi() {
                   LinkedIn <span aria-hidden="true">↗</span>
                 </a>
                 <Link to="/solutions" className="fp-btn fp-btn--light">
-                  View BB AI Tech <span aria-hidden="true">→</span>
+                  View BB AiTech <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>

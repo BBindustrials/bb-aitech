@@ -21,7 +21,7 @@ export function SEO({
   author,
   tags 
 }: SEOProps) {
-  const siteTitle = 'BB AI Tech Solutions'
+  const siteTitle = 'BB AiTech Solutions'
   const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle
   const defaultDescription = 'Building Reliable AI Technology Solutions for Schools, Businesses & Rehabilitation Centres'
   const siteUrl = 'https://bbaitechsolutions.com'
@@ -52,7 +52,7 @@ export function SEO({
       // Article specific meta tags
       ...(type === 'article' && publishedTime ? [
         { property: 'article:published_time', content: publishedTime },
-        { property: 'article:author', content: author || 'BB AI Tech Solutions' },
+        { property: 'article:author', content: author || 'BB AiTech Solutions' },
         ...(tags || []).map(tag => ({ property: 'article:tag', content: tag }))
       ] : []),
     ],

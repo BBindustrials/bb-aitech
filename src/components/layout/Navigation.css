@@ -1,14 +1,14 @@
 /* =========================================================
-   Navigation — sticky top bar, black links, gold accents
+   Navigation — sticky top bar, black bg, white links, yellow accents
    ========================================================= */
 
 .nav {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #ffffff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .nav-inner {
@@ -26,7 +26,7 @@
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem; /* Increased gap slightly for text */
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -60,26 +60,31 @@
   font-size: 0.9rem;
 }
 
-.nav-logo-text {
+/* --- Brand Text Beside Logo --- */
+.nav-brand-text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   line-height: 1.1;
 }
 
-.nav-logo-title {
-  font-family: var(--font-serif, Georgia, serif);
-  font-weight: 500;
-  font-size: 0.9rem;
-  color: #000000;
+.nav-brand-name {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ffffff;
   letter-spacing: 0.5px;
+  margin-bottom: 2px;
 }
 
-.nav-logo-sub {
+.nav-brand-sub {
   font-family: var(--font-serif, Georgia, serif);
   font-style: italic;
-  font-weight: 600;
-  font-size: 0.62rem;
-  color: #b8860b;
+  font-weight: 700;
+  font-size: 0.85rem; /* Slightly smaller than footer to fit navbar */
+  color: #facc15;
+  letter-spacing: 0.18em;
+  text-transform: capitalize;
 }
 
 /* =========================================================
@@ -98,7 +103,7 @@
   font-family: var(--font-serif, Georgia, serif);
   font-size: 0.98rem;
   font-weight: 500;
-  color: #000000;
+  color: #ffffff;
   text-decoration: none;
   white-space: nowrap;
   padding-bottom: 4px;
@@ -107,14 +112,14 @@
 }
 
 .nav-link:hover {
-  color: #b8860b;
-  border-bottom-color: rgba(184, 134, 11, 0.4);
+  color: #facc15; 
+  border-bottom-color: #facc15;
 }
 
 .nav-link.is-active {
-  color: #b8860b;
+  color: #facc15;
   font-weight: 600;
-  border-bottom-color: #b8860b;
+  border-bottom-color: #facc15;
 }
 
 /* =========================================================
@@ -136,7 +141,7 @@
   border: 2px solid #b8860b;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 10px 24px -10px rgba(184, 134, 11, 0.55);
+  box-shadow: 0 10px 24px -10px rgba(184, 134, 11, 0.4);
   transition:
     transform 0.2s ease,
     background 0.2s ease,
@@ -146,9 +151,10 @@
 
 .nav-cta:hover {
   transform: translateY(-1px);
-  background: #000000;
-  border-color: #000000;
-  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.45);
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 12px 26px -10px rgba(255, 255, 255, 0.2);
 }
 
 .nav-cta--block {
@@ -170,13 +176,13 @@
   border: none;
   border-radius: 8px;
   font-size: 1.5rem;
-  color: #000000;
+  color: #ffffff;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .nav-toggle:hover {
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* =========================================================
@@ -201,7 +207,7 @@
   left: 0;
   bottom: 0;
   width: 280px;
-  background: #ffffff;
+  background: #ffffff; 
   z-index: 1000;
   box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
   overflow-y: auto;
@@ -221,6 +227,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+/* Adjust mobile brand text to be dark since the mobile panel background is white */
+.nav-mobile-head .nav-brand-name {
+  color: #000000;
+}
+.nav-mobile-head .nav-brand-sub {
+  color: #ca8a04; /* slightly darker yellow for readability on white */
 }
 
 .nav-mobile-logo-img {
@@ -264,13 +278,14 @@
 
 .nav-mobile-link:hover {
   background: rgba(0, 0, 0, 0.03);
+  color: #ca8a04; 
 }
 
 .nav-mobile-link.is-active {
-  color: #b8860b;
+  color: #ca8a04; 
   font-weight: 600;
-  border-left-color: #b8860b;
-  background: rgba(184, 134, 11, 0.05);
+  border-left-color: #ca8a04;
+  background: rgba(202, 138, 4, 0.05);
 }
 
 .nav-mobile-cta-wrap {

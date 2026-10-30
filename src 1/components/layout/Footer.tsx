@@ -95,7 +95,7 @@ export default function Footer() {
             <Link to="/" className="footer-brand-link">
               <div className="footer-logo">BB</div>
               <div>
-                <div className="footer-brand-name">BB AI TECH</div>
+                <div className="footer-brand-name">BB AiTech</div>
                 <div className="footer-brand-sub">Solutions</div>
               </div>
             </Link>
@@ -217,7 +217,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="footer-bottom">
           <p>
-            © {currentYear} BB AI Tech Solutions. All rights reserved.
+            © {currentYear} BB AiTech Solutions. All rights reserved.
           </p>
           <div className="footer-bottom-links">
             <Link to="/privacy" className="footer-bottom-link">

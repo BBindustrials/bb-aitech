@@ -296,7 +296,7 @@ const STATS = [
 const TESTIMONIALS = [
   {
     quote:
-      'BB AI Tech Solutions has transformed how our students prepare for exams. The AI-powered grading system is a game-changer.',
+      'BB AiTech Solutions has transformed how our students prepare for exams. The AI-powered grading system is a game-changer.',
     name: 'Dr. (Mrs.) Dame Happiness Nkeiruka',
     role: 'CEO, The Broadoak Schools',
   },
@@ -308,7 +308,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Working with BB AI Tech has elevated our digital presence. Their expertise in web development and AI integration is outstanding.',
+      'Working with BB AiTech has elevated our digital presence. Their expertise in web development and AI integration is outstanding.',
     name: 'Ajayi Progress',
     role: 'Director, SUCPRO STUDIOS',
   },

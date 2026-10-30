@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import './About.css';
 
 // Import team images
-import taiwoImage from '../../assets/team/taiwo.png';
+import taiwoImage from '../../assets/team/taiwo.jpg';
 import kehindeImage from '../../assets/team/kehinde.png';
 import pelumiImage from '../../assets/team/pelumi.jpeg';
 import blessingImage from '../../assets/team/blessing.jpeg';
@@ -15,7 +15,7 @@ export default function About() {
       name: 'Ajayi Taiwo Bright',
       role: 'Founder, Product Engineer',
       image: taiwoImage,
-      bio: 'AI application developer and educator leading product innovation at BB AI Tech Solutions.',
+      bio: 'AI application developer and educator leading product innovation at BB AiTech Solutions.',
     },
     {
       name: 'Ajayi Kehinde Best',
@@ -51,7 +51,7 @@ export default function About() {
           <div className="container about-hero-content">
             <div className="about-eyebrow">
               <span className="about-eyebrow-dot" />
-              About BB AI Tech Solutions
+              About BB AiTech Solutions
             </div>
 
             <h1 className="about-hero-title">
@@ -79,7 +79,7 @@ export default function About() {
 
             <div className="about-story-body">
               <p>
-                BB AI Tech Solutions was founded with a singular vision: to
+                BB AiTech Solutions was founded with a singular vision: to
                 make{' '}
                 <span className="gold-italic">
                   artificial intelligence accessible, practical, and
@@ -93,7 +93,7 @@ export default function About() {
 
               <p>
                 Our name &mdash;{' '}
-                <span className="gold-italic">BB AI Tech Solutions</span>{' '}
+                <span className="gold-italic">BB AiTech Solutions</span>{' '}
                 &mdash; reflects our commitment to <em>Building Brilliance</em>{' '}
                 through Artificial Intelligence. We don&rsquo;t just develop
                 technology; we build solutions that address real challenges:

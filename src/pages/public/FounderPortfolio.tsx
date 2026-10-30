@@ -4,7 +4,7 @@ import { useState } from 'react';
 import './FounderPortfolio.css';
 
 // ---- Founder portrait ---------------------------------------------------
-import founderPortrait from '../../assets/team/taiwo.png';
+import founderPortrait from '../../assets/team/taiwo.jpg';
 
 // ---- Project screenshots -----------------------------------------------
 import justCbtHome from '../../assets/projects/justcbt/home.png';
@@ -79,7 +79,7 @@ const WHAT_I_DO = [
 const EXPERIENCE: ExperienceItem[] = [
   {
     role: 'Founder',
-    org: 'BB AI Tech Solutions',
+    org: 'BB AiTech Solutions',
     meta: 'Oct 2025 – Present · Ekiti State, Nigeria',
     summary:
       'Founded and lead an AI/software technology company focused on building practical solutions for schools, businesses and institutions.',
@@ -155,8 +155,8 @@ const EDUCATION: EducationItem[] = [
     status: 'In Progress',
   },
   {
-    degree: 'MSc Computer Science',
-    school: 'Institution to be confirmed',
+    degree: 'MSc Software Engineering',
+    school: 'Lead City University, Ibadan',
     status: 'In Progress',
   },
   {
@@ -376,7 +376,7 @@ export default function FounderPortfolio() {
               </p>
               <p>
                 Today, I am building products through{' '}
-                <span className="gold-italic">BB AI Tech Solutions</span>,
+                <span className="gold-italic">BB AiTech Solutions</span>,
                 including <strong>JustCBT AI</strong>, an AI-powered assessment
                 platform designed to help schools conduct and evaluate
                 examinations more efficiently.
@@ -663,7 +663,7 @@ export default function FounderPortfolio() {
             <div className="fp-impact-role">
               <span className="fp-impact-role-label">Current Role</span>
               <span className="fp-impact-role-value">
-                Founder — BB AI Tech Solutions
+                Founder — BB AiTech Solutions
               </span>
             </div>
           </div>

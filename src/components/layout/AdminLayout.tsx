@@ -15,7 +15,7 @@ export default function AdminLayout() {
         alignItems: 'center',
       }}>
         <div>
-          <h1 style={{ fontSize: '1.25rem', margin: 0 }}>BB AI Tech Admin</h1>
+          <h1 style={{ fontSize: '1.25rem', margin: 0 }}>BB AiTech Admin</h1>
           <p style={{ fontSize: '0.75rem', margin: '0.25rem 0 0', opacity: 0.7 }}>
             {adminUser?.role?.replace('_', ' ').toUpperCase()}
           </p>

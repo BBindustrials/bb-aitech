@@ -439,7 +439,7 @@ export default function Contact() {
           <div className="container">
             <div className="ctc-map-frame">
               <iframe
-                title="BB AI Tech Solutions Location"
+                title="BB AiTech Solutions Location"
                 src="https://www.google.com/maps?q=Ado%20Ekiti%2C%20Ekiti%20State%2C%20Nigeria&output=embed"
                 width="100%"
                 height="360"
