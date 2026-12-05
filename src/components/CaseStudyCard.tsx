@@ -1,6 +1,6 @@
 // src/components/CaseStudyCard.tsx
 import { Link } from 'react-router-dom';
-import type { PortfolioProject, EvidenceType } from '../types/portfolio';
+import type { PortfolioProject, } from '../types/portfolio';
 import './CaseStudyCard.css';
 
 const STATUS_CLASS: Record<PortfolioProject['status'], string> = {

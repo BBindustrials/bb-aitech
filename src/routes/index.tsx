@@ -2,7 +2,6 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import AdminLogin from '../pages/admin/Login';
 import AdminDashboard from '../pages/admin/Dashboard';
 import { ProtectedRoute } from '../components/common/ProtectedRoute';
-import TaiwoBrightAjayi from '../pages/public/TaiwoBrightAjayi'; // You can leave this import, even if the component isn't used directly anymore
 import Hackathon2026 from '../pages/public/Hackathon2026';
 import FounderPortfolio from '../pages/public/FounderPortfolio';
 import Portfolio from '../pages/Portfolio/Portfolio';
