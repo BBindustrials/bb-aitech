@@ -1,0 +1,246 @@
+/* src/pages/Portfolio/IquireCaseStudy.css */
+
+.cs-page {
+  background:
+    radial-gradient(55% 45% at 15% 20%, rgba(255, 214, 165, 0.2), transparent 62%),
+    radial-gradient(50% 40% at 85% 25%, rgba(190, 216, 255, 0.2), transparent 62%),
+    radial-gradient(60% 55% at 50% 100%, rgba(190, 255, 214, 0.2), transparent 62%),
+    #ffffff;
+  color: #0a0a0a;
+  min-height: 100vh;
+}
+
+/* Reuse Hero and base styles from JustCbtCaseStudy.css... */
+/* I'm including the unique table styles here */
+
+.cs-table-wrapper {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.08);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cs-table th {
+  background: #f8fafc;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cs-table td {
+  padding: 1rem 1.25rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.95rem;
+  color: #0a0a0a;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  line-height: 1.5;
+}
+
+.cs-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cs-table tr:hover {
+  background: rgba(166, 124, 0, 0.02);
+}
+
+/* Status Badges inside the table */
+.cs-status--internal {
+  background: #94a3b8;
+}
+
+/* The rest of the CSS (hero, quick links, bullet lists, etc.) 
+   is identical to JustCbtCaseStudy.css, so you can copy those blocks over 
+   or merge them into a shared CSS file if you prefer. */
+
+
+   /* Append this to the bottom of IquireCaseStudy.css */
+
+   /* =========================================================
+      ARTEFACT EVIDENCE GALLERY
+      ========================================================= */
+   .cs-artefact-grid {
+     display: grid;
+     grid-template-columns: repeat(2, 1fr);
+     gap: 1.25rem;
+     max-width: 1000px;
+     margin: 0 auto;
+   }
+   
+   .cs-artefact-card {
+     display: flex;
+     align-items: flex-start;
+     gap: 1.25rem;
+     padding: 1.5rem;
+     background: #ffffff;
+     border: 1px solid rgba(0, 0, 0, 0.08);
+     border-radius: 12px;
+     text-decoration: none;
+     color: inherit;
+     box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.05);
+     transition: all 0.2s ease;
+     position: relative;
+   }
+   
+   .cs-artefact-card:hover {
+     transform: translateY(-3px);
+     border-color: #a67c00;
+     box-shadow: 0 15px 30px -15px rgba(166, 124, 0, 0.15);
+   }
+   
+   .cs-artefact-icon {
+     font-size: 1.75rem;
+     flex-shrink: 0;
+     background: rgba(166, 124, 0, 0.1);
+     width: 48px;
+     height: 48px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 10px;
+   }
+   
+   .cs-artefact-type {
+     display: block;
+     font-family: var(--font-sans, system-ui, sans-serif);
+     font-size: 0.7rem;
+     font-weight: 700;
+     text-transform: uppercase;
+     color: #a67c00;
+     letter-spacing: 0.1em;
+     margin-bottom: 0.25rem;
+   }
+   
+   .cs-artefact-card h4 {
+     font-family: var(--font-serif, Georgia, serif);
+     font-size: 1.1rem;
+     font-weight: 600;
+     color: #000000;
+     margin: 0 0 0.35rem;
+   }
+   
+   .cs-artefact-card p {
+     font-family: var(--font-serif, Georgia, serif);
+     font-size: 0.85rem;
+     line-height: 1.5;
+     color: #64748b;
+     margin: 0;
+   }
+   
+   .cs-artefact-arrow {
+     position: absolute;
+     top: 1.5rem;
+     right: 1.5rem;
+     font-size: 1.1rem;
+     color: #a67c00;
+     font-weight: bold;
+   }
+   
+   /* Mobile responsive */
+   @media (max-width: 768px) {
+     .cs-artefact-grid {
+       grid-template-columns: 1fr;
+     }
+   }
+
+
+   /* Append/Update these in IquireCaseStudy.css */
+
+   /* =========================================================
+      ARTEFACT EVIDENCE GALLERY (With Logos)
+      ========================================================= */
+   .cs-artefact-grid {
+     display: grid;
+     grid-template-columns: repeat(2, 1fr);
+     gap: 1.25rem;
+     max-width: 1000px;
+     margin: 0 auto;
+   }
+   
+   .cs-artefact-card {
+     display: flex;
+     align-items: flex-start;
+     gap: 1.25rem;
+     padding: 1.5rem;
+     background: #ffffff;
+     border: 1px solid rgba(0, 0, 0, 0.08);
+     border-radius: 12px;
+     text-decoration: none;
+     color: inherit;
+     box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.05);
+     transition: all 0.2s ease;
+     position: relative;
+   }
+   
+   .cs-artefact-card:hover {
+     transform: translateY(-3px);
+     border-color: #a67c00;
+     box-shadow: 0 15px 30px -15px rgba(166, 124, 0, 0.15);
+   }
+   
+   /* Changed to handle images instead of emojis */
+   .cs-artefact-icon {
+     flex-shrink: 0;
+     width: 48px;
+     height: 48px;
+     background: rgba(248, 250, 252, 1); /* Light slate background */
+     border: 1px solid rgba(0, 0, 0, 0.05);
+     border-radius: 10px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 10px; /* Adds breathing room around the logo */
+   }
+   
+   .cs-artefact-icon img {
+     width: 100%;
+     height: 100%;
+     object-fit: contain;
+   }
+   
+   .cs-artefact-type {
+     display: block;
+     font-family: var(--font-sans, system-ui, sans-serif);
+     font-size: 0.7rem;
+     font-weight: 700;
+     text-transform: uppercase;
+     color: #a67c00;
+     letter-spacing: 0.1em;
+     margin-bottom: 0.25rem;
+   }
+   
+   .cs-artefact-card h4 {
+     font-family: var(--font-serif, Georgia, serif);
+     font-size: 1.1rem;
+     font-weight: 600;
+     color: #000000;
+     margin: 0 0 0.35rem;
+   }
+   
+   .cs-artefact-card p {
+     font-family: var(--font-serif, Georgia, serif);
+     font-size: 0.85rem;
+     line-height: 1.5;
+     color: #64748b;
+     margin: 0;
+   }
+   
+   /* Mobile responsive */
+   @media (max-width: 768px) {
+     .cs-artefact-grid {
+       grid-template-columns: 1fr;
+     }
+   }

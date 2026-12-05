@@ -38,6 +38,7 @@ export default function Navigation() {
     { to: '/training', label: 'Training' },
     { to: '/blog', label: 'Insights' },
     { to: '/contact', label: 'Contact' },
+    { to: '/portfolio', label: 'Taiwo Bright Portfolio' },
   ];
 
   return (
