@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '../../components/layout/Navigation';
 import Footer from '../../components/layout/Footer';
 import taiwoImage from '../../assets/team/taiwo.jpg';
-
+import './Portfolio.css'; // 👈 Import the CSS for this page
 // ---- Logos ----
 import logoBroadoak from '../../assets/logos/broadoak.png';
 import logoIquire from '../../assets/logos/iquire.png';
@@ -15,7 +15,7 @@ import logoMsme from '../../assets/logos/msme.png';
 import logoVisionary from '../../assets/logos/visionary-nation.png';
 import logoNysc from '../../assets/logos/nysc.png';
 
-import './Portfolio.css';
+
 
 // =========================================================
 // PROFESSIONAL AREAS — 4 sections

@@ -218,7 +218,7 @@
   padding-bottom: 0.75rem;
   border-bottom: 2px solid #a67c00;
   display: inline-block;
-  text-transform: none; /* 👈 FIXED */
+  text-transform: none;
 }
 
 .cs-section-title.text-center {
@@ -236,7 +236,7 @@
   line-height: 1.75;
   color: #0a0a0a;
   margin-bottom: 1.25rem;
-  text-transform: none; /* 👈 FIXED */
+  text-transform: none;
 }
 
 .cs-grid-2 {
@@ -309,10 +309,10 @@
   margin: 0;
 }
 
-/* --- TECH STACK (2x4 Grid) --- */
+/* --- TECH STACK (4x2 Grid) --- */
 .cs-stack-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 👈 Forces 4 columns */
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
   max-width: 1000px;
   margin: 0 auto;
@@ -322,7 +322,7 @@
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 12px;
-  padding: 1.25rem 1rem;
+  padding: 1.5rem 1rem;
   text-align: center;
   box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.05);
   display: flex;
@@ -331,7 +331,7 @@
 }
 
 .cs-stack-logo {
-  width: 32px; /* 👈 Smaller logos */
+  width: 32px;
   height: 32px;
   margin-bottom: 0.75rem;
   display: flex;
@@ -362,7 +362,7 @@
 }
 
 /* =========================================================
-   ARCHITECTURE DIAGRAM (Mermaid Style Vertical Flow)
+   ARCHITECTURE DIAGRAM
    ========================================================= */
 .cs-arch-wrapper {
   background: rgba(255, 255, 255, 0.7);
@@ -451,6 +451,15 @@
 
 .cs-arch-branch .cs-arch-line--left::after { right: 0; }
 .cs-arch-branch .cs-arch-line--right::after { left: 0; }
+
+/* SVG Diagram */
+.cs-svg-diagram {
+  width: 100%;
+  height: auto;
+  min-width: 600px;
+  display: block;
+  margin: 0 auto;
+}
 
 /* =========================================================
    CAPABILITIES
@@ -543,7 +552,7 @@
   display: flex;
   align-items: center;
   box-shadow: 0 4px 10px -5px rgba(0, 0, 0, 0.05);
-  text-transform: none; /* 👈 FIXED */
+  text-transform: none;
 }
 
 .cs-role-item::before {
@@ -563,7 +572,7 @@
   .cs-grid-2 { grid-template-columns: 1fr; gap: 3rem; }
   .cs-links-grid { grid-template-columns: 1fr; }
   .cs-objectives-grid { grid-template-columns: repeat(2, 1fr); }
-  .cs-stack-grid { grid-template-columns: repeat(3, 1fr); } /* 3 cols on tablet */
+  .cs-stack-grid { grid-template-columns: repeat(3, 1fr); }
   .cs-cap-grid { grid-template-columns: 1fr; }
   .cs-role-grid { grid-template-columns: 1fr; }
   .cs-challenge-grid { grid-template-columns: 1fr; }
@@ -572,75 +581,7 @@
 @media (max-width: 768px) {
   .cs-hero-img--floating { left: -10px; bottom: -20px; }
   .cs-objectives-grid { grid-template-columns: 1fr; }
-  .cs-stack-grid { grid-template-columns: repeat(2, 1fr); } /* 2 cols on mobile */
+  .cs-stack-grid { grid-template-columns: repeat(2, 1fr); }
   .cs-arch-wrapper { padding: 2rem 1rem; }
-  .cs
--arch-flow { min-width: 400px; }
-
-
-/* Append/Update these in JustCbtCaseStudy.css */
-
-/* --- TECH STACK (4x2 Grid) --- */
-.cs-stack-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 columns */
-  gap: 1.25rem;
-  max-width: 1000px;
-  margin: 0 auto;
+  .cs-arch-flow { min-width: 400px; } /* 👈 FIXED THE BROKEN LINE HERE */
 }
-
-.cs-stack-card {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 12px;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.05);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cs-stack-logo {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cs-stack-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* --- ARCHITECTURE SVG --- */
-.cs-arch-wrapper {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(166, 124, 0, 0.2);
-  border-radius: 20px;
-  padding: 2rem 1rem;
-  max-width: 900px;
-  margin: 0 auto;
-  overflow-x: auto; /* Keeps it scrollable on mobile if needed */
-}
-
-.cs-svg-diagram {
-  width: 100%;
-  height: auto;
-  min-width: 600px; /* Prevents the SVG from shrinking too much on phones */
-  display: block;
-  margin: 0 auto;
-}
-
-/* On mobile, change tech stack to 2 columns */
-@media (max-width: 768px) {
-  .cs-stack-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-

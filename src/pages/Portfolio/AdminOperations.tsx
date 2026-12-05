@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/layout/Navigation';
 import Footer from '../../components/layout/Footer';
-import './AdminOperations.css';
+import './AdminOperations.css'; // 👈 Import the CSS for this page  
 
 import taiwoImage from '../../assets/team/taiwo.jpg'; 
 
