@@ -34,6 +34,21 @@ import './pages/public/RequestDemo.css';
 import './pages/public/TaiwoBrightAjayi.css';
 import './pages/public/FounderPortfolio.css';
 
+// =========================================================
+// PORTFOLIO PAGE STYLES (NEW)
+// =========================================================
+import './pages/Portfolio/Portfolio.css';
+import './pages/Portfolio/RoleDetail.css';
+import './pages/Portfolio/SoftwareDeveloper.css';
+import './pages/Portfolio/JustCbtCaseStudy.css';
+import './pages/Portfolio/BusinessAnalyst.css';
+import './pages/Portfolio/IquireCaseStudy.css';
+import './pages/Portfolio/AdminOperations.css';
+import './pages/Portfolio/ProcurementCaseStudy.css';
+import './pages/Portfolio/ProgrammeAdminCaseStudy.css';
+
+// If you created a CaseStudyCard.css, make sure to import it too
+import './components/CaseStudyCard.css';
 
 // =========================================================
 // APP ENTRY
