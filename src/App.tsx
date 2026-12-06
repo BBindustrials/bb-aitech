@@ -30,15 +30,8 @@ import ProgrammeAdminCaseStudy from './pages/Portfolio/ProgrammeAdminCaseStudy';
 import RoleDetail from './pages/Portfolio/RoleDetail';
 
 // 👈 IMPORT PORTFOLIO CSS DIRECTLY HERE
-import './pages/Portfolio/Portfolio.css';
-import './pages/Portfolio/SoftwareDeveloper.css';
-import './pages/Portfolio/JustCbtCaseStudy.css';
-import './pages/Portfolio/BusinessAnalyst.css';
-import './pages/Portfolio/IquireCaseStudy.css';
-import './pages/Portfolio/AdminOperations.css';
-import './pages/Portfolio/ProcurementCaseStudy.css';
-import './pages/Portfolio/ProgrammeAdminCaseStudy.css';
-import './components/CaseStudyCard.css';
+
+
 
 function App() {
   return (

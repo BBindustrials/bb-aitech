@@ -2,13 +2,12 @@
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/layout/Navigation';
 import Footer from '../../components/layout/Footer';
-import './AdminOperations.css'; // 👈 Import the CSS for this page  
 
 import taiwoImage from '../../assets/team/taiwo.jpg'; 
 
 // 👈 IMPORT YOUR COMPANY LOGOS HERE
-import iquireLogo from '../../assets/logos/iquire.png'; // Change to .png or .jpg if needed
-import iseOrunLogo from '../../assets/logos/ise.png'; // Using your NYSC logo as placeholder for now, swap when you have the exact one
+import iquireLogo from '../../assets/logos/iquire.png'; 
+import iseOrunLogo from '../../assets/logos/ise.png'; 
 
 const COMPETENCIES = [
   { title: 'Administrative Coordination', desc: 'Supporting assigned teams and coordinating their activities.' },
@@ -19,7 +18,6 @@ const COMPETENCIES = [
   { title: 'Data Analysis', desc: 'Conducting independent budget variance and statistical analysis.' },
 ];
 
-// 👈 FIXED TOOL LOGOS
 const ADMIN_TOOLS = [
   { name: 'Slack', slug: 'slack', color: '4A154B' },
   { name: 'Google Meet', slug: 'googlemeet', color: '00897B' },
@@ -27,7 +25,7 @@ const ADMIN_TOOLS = [
   { name: 'Google Drive', slug: 'googledrive', color: 'FFBA00' },
   { name: 'ClickUp', slug: 'clickup', color: '7B68EE' },
   { name: 'Microsoft Excel', slug: 'microsoftexcel', color: '217346' },
-  { name: 'Google Sheets', slug: 'googlesheets', color: '34A853' }, // Replaced PowerBI
+  { name: 'Google Sheets', slug: 'googlesheets', color: '34A853' },
   { name: 'Notion', slug: 'notion', color: '000000' },
 ];
 
@@ -39,7 +37,7 @@ const ADMIN_PROJECTS = [
     role: 'Programme Admin Support',
     summary: 'Served within the Programme Planning & Administration team, providing administrative coordination and oversight support to the Content & Social Media team.',
     tags: ['Team Coordination', 'Meeting Minutes', 'Action Tracking', 'Weekly Reporting'],
-    logo: iquireLogo, // 👈 Added company logo
+    logo: iquireLogo, 
     link: '/portfolio/admin-operations/iquire-programme',
   },
   {
@@ -49,7 +47,7 @@ const ADMIN_PROJECTS = [
     role: 'Procurement Intern (SIWES)',
     summary: 'Supported procurement record administration by entering data into Excel workbooks. Independently conducted a statistical analysis of ₦289M+ in budget allocation vs. actual expenditure.',
     tags: ['Data Entry', 'Excel Operations', 'Budget Variance', 'Analytics'],
-    logo: iseOrunLogo, // 👈 Added company logo
+    logo: iseOrunLogo, 
     link: '/portfolio/admin-operations/procurement',
   }
 ];
@@ -57,6 +55,195 @@ const ADMIN_PROJECTS = [
 export default function AdminOperations() {
   return (
     <>
+      <style>{`
+        /* =========================================================
+           ADMIN OPERATIONS STYLES
+           ========================================================= */
+        .ao-page {
+          background: #ffffff !important;
+          color: #0a0a0a;
+          min-height: 100vh;
+        }
+
+        @keyframes aoGradientShift {
+          0%   { background-position: 0% 0%, 100% 0%, 0 0; }
+          100% { background-position: 25% 20%, 75% 30%, 0 0; }
+        }
+
+        /* HERO */
+        .ao-hero {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          padding: clamp(4rem, 8vw, 6rem) 1.5rem clamp(3rem, 6vw, 4.5rem);
+        }
+        .ao-hero-bg {
+          position: absolute;
+          inset: 0;
+          z-index: -2;
+          background:
+            radial-gradient(55% 45% at 18% 22%, rgba(255, 200, 150, 0.65), transparent 62%),
+            radial-gradient(50% 40% at 82% 25%, rgba(150, 200, 255, 0.6), transparent 62%),
+            linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+          background-size: 200% 200%, 200% 200%, 100% 100%;
+          animation: aoGradientShift 22s ease-in-out infinite alternate;
+        }
+        .ao-hero-blob {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(90px);
+          opacity: 0.55;
+          z-index: -1;
+          pointer-events: none;
+        }
+        .ao-hero-blob--1 { width: 500px; height: 500px; top: -120px; left: -160px; background: radial-gradient(circle, #ffb26b, transparent 70%); }
+        .ao-hero-blob--2 { width: 440px; height: 440px; bottom: -150px; right: -140px; background: radial-gradient(circle, #8ec5ff, transparent 70%); }
+
+        .ao-hero-grid {
+          display: grid;
+          grid-template-columns: 1.3fr 1fr;
+          gap: 4rem;
+          align-items: center;
+          max-width: 1100px;
+          margin: 0 auto;
+        }
+        .ao-hero-copy { text-align: left; }
+        .ao-hero-portrait { display: flex; justify-content: center; align-items: center; }
+
+        .ao-back {
+          display: inline-block;
+          font-family: var(--font-sans, system-ui, sans-serif);
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: #64748b;
+          text-decoration: none;
+          margin-bottom: 1.75rem;
+          transition: color 0.2s ease;
+        }
+        .ao-back:hover { color: #a67c00; }
+        .ao-hero .fp-eyebrow { margin-left: 0; margin-right: auto; }
+        .ao-hero-summary { margin-left: 0; margin-right: auto; text-align: left; }
+
+        /* COMPETENCIES */
+        .ao-competencies {
+          background:
+            radial-gradient(55% 45% at 20% 25%, rgba(255, 214, 165, 0.4), transparent 65%),
+            radial-gradient(50% 40% at 80% 30%, rgba(190, 255, 214, 0.4), transparent 65%),
+            linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+          background-size: 200% 200%, 200% 200%, 100% 100%;
+          animation: aoGradientShift 24s ease-in-out infinite alternate;
+        }
+        .ao-comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .ao-comp-card {
+          background: rgba(255, 255, 255, 0.85);
+          backdrop-filter: blur(6px);
+          border: 1px solid rgba(166, 124, 0, 0.2);
+          border-radius: 12px;
+          padding: 1.5rem;
+          box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.05);
+          transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .ao-comp-card:hover { transform: translateY(-3px); border-color: rgba(166, 124, 0, 0.6); }
+        .ao-comp-card h3 {
+          font-family: var(--font-serif, Georgia, serif);
+          font-size: 1rem;
+          font-weight: 600;
+          color: #000000;
+          margin: 0 0 0.5rem;
+          padding-bottom: 0.5rem;
+          border-bottom: 1px solid rgba(166, 124, 0, 0.2);
+        }
+        .ao-comp-card p {
+          font-family: var(--font-serif, Georgia, serif);
+          font-size: 0.85rem;
+          line-height: 1.5;
+          color: #0a0a0a;
+          margin: 0;
+        }
+
+        /* FEATURED PROJECTS */
+        .ao-featured {
+          background:
+            radial-gradient(55% 45% at 80% 20%, rgba(178, 216, 255, 0.4), transparent 65%),
+            radial-gradient(50% 40% at 15% 30%, rgba(255, 224, 178, 0.4), transparent 65%),
+            linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+          background-size: 200% 200%, 200% 200%, 100% 100%;
+          animation: aoGradientShift 26s ease-in-out infinite alternate;
+        }
+        .ao-work-list { display: flex; flex-direction: column; gap: 2rem; max-width: 900px; margin: 0 auto; }
+        .ao-project-card {
+          display: flex;
+          gap: 2rem;
+          background: #ffffff;
+          border-radius: 16px;
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.08);
+          padding: 2rem;
+          transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .ao-project-card:hover { transform: translateY(-3px); border-color: rgba(166, 124, 0, 0.4); }
+
+        .ao-project-logo-wrap {
+          flex-shrink: 0;
+          width: 80px;
+          height: 80px;
+          background: #f8fafc;
+          border: 1px solid rgba(0, 0, 0, 0.06);
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0.75rem;
+        }
+        .ao-project-logo { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .ao-project-content { flex: 1; display: flex; flex-direction: column; }
+        .ao-project-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem; }
+        .ao-project-role {
+          font-family: var(--font-sans, system-ui, sans-serif);
+          font-size: 0.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          color: #a67c00;
+          letter-spacing: 0.1em;
+        }
+        .ao-project-org {
+          font-family: var(--font-serif, Georgia, serif);
+          font-size: 0.9rem;
+          font-style: italic;
+          color: #64748b;
+        }
+        .ao-project-card h3 {
+          font-family: var(--font-serif, Georgia, serif);
+          font-size: 1.5rem;
+          font-weight: 500;
+          color: #000000;
+          margin: 0 0 0.75rem;
+        }
+        .ao-project-summary {
+          font-family: var(--font-serif, Georgia, serif);
+          font-size: 0.95rem;
+          line-height: 1.6;
+          color: #0a0a0a;
+          margin: 0 0 1.25rem;
+        }
+        .ao-project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .ao-project-actions { display: flex; gap: 0.75rem; margin-top: auto; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+          .ao-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+          .ao-hero-copy { text-align: center; }
+          .ao-hero .fp-eyebrow { margin: 0 auto; }
+          .ao-hero-summary { margin: 0 auto; text-align: center; }
+          .ao-comp-grid { grid-template-columns: repeat(2, 1fr); }
+          .ao-project-card { flex-direction: column; gap: 1rem; }
+        }
+        @media (max-width: 768px) {
+          .ao-comp-grid { grid-template-columns: 1fr; }
+        }
+      `}</style>
+
       <Navigation />
       <main className="ao-page">
         {/* HERO */}

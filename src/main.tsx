@@ -32,18 +32,7 @@ import './pages/public/RequestDemo.css';
 import './pages/public/TaiwoBrightAjayi.css';
 import './pages/public/FounderPortfolio.css';
 
-// =========================================================
-// PORTFOLIO STYLES (Added to force Vite bundling)
-// =========================================================
-import './pages/Portfolio/Portfolio.css';
-import './pages/Portfolio/SoftwareDeveloper.css';
-import './pages/Portfolio/JustCbtCaseStudy.css';
-import './pages/Portfolio/BusinessAnalyst.css';
-import './pages/Portfolio/IquireCaseStudy.css';
-import './pages/Portfolio/AdminOperations.css';
-import './pages/Portfolio/ProcurementCaseStudy.css';
-import './pages/Portfolio/ProgrammeAdminCaseStudy.css';
-import './components/CaseStudyCard.css';
+
 
 // =========================================================
 // APP ENTRY

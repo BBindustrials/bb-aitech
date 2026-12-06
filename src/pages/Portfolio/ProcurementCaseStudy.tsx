@@ -2,9 +2,8 @@
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/layout/Navigation';
 import Footer from '../../components/layout/Footer';
-import './ProcurementCaseStudy.css';
 
-import iseOrunLogo from '../../assets/logos/nysc.png'; 
+import iseOrunLogo from '../../assets/logos/ise.png';
 
 const INDICATORS = [
   { label: 'Project Categories', value: '16' },
@@ -45,7 +44,7 @@ const ARTEFACTS = [
     desc: 'A visual presentation of the reconstructed budget-performance analysis.', 
     type: 'Interactive View', 
     icon: '💻',
-    link: '#dashboard', // Scrolls to the section on this page
+    link: '#dashboard', 
     btnText: 'View Dashboard'
   },
 ];
@@ -53,6 +52,349 @@ const ARTEFACTS = [
 export default function ProcurementCaseStudy() {
   return (
     <>
+      <style>{`
+        /* =========================================================
+           PROCUREMENT CASE STUDY STYLES
+           ========================================================= */
+        .cs-page {
+          background:
+            radial-gradient(55% 45% at 15% 20%, rgba(255, 214, 165, 0.2), transparent 62%),
+            radial-gradient(50% 40% at 85% 25%, rgba(190, 216, 255, 0.2), transparent 62%),
+            radial-gradient(60% 55% at 50% 100%, rgba(190, 255, 214, 0.2), transparent 62%),
+            #ffffff;
+          color: #0a0a0a;
+          min-height: 100vh;
+        }
+
+        /* HERO */
+        .cs-hero { 
+          position: relative; 
+          padding: clamp(4rem, 8vw, 6rem) 1.5rem clamp(3rem, 6vw, 4.5rem); 
+          border-bottom: 1px solid rgba(0, 0, 0, 0.06); 
+        }
+        .cs-hero-inner { max-width: 1100px; margin: 0 auto; }
+        .cs-back-link { 
+          display: inline-block; 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 0.85rem; 
+          font-weight: 600; 
+          color: #64748b; 
+          text-decoration: none; 
+          margin-bottom: 2rem; 
+          transition: color 0.2s ease; 
+        }
+        .cs-back-link:hover { color: #a67c00; }
+        .cs-hero-content { 
+          display: grid; 
+          grid-template-columns: 1fr 1fr; 
+          gap: 4rem; 
+          align-items: center; 
+        }
+        .cs-eyebrow { 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 0.78rem; 
+          font-weight: 700; 
+          letter-spacing: 0.16em; 
+          text-transform: uppercase; 
+          color: #a67c00; 
+          margin-bottom: 1rem; 
+        }
+        .cs-title { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: clamp(2.5rem, 5vw, 3.5rem); 
+          font-weight: 500; 
+          line-height: 1.1; 
+          letter-spacing: -0.02em; 
+          color: #000000; 
+          margin: 0 0 0.5rem; 
+        }
+        .cs-subtitle { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 1.15rem; 
+          font-style: italic; 
+          color: #64748b; 
+          margin: 0 0 1.5rem; 
+        }
+        .cs-meta-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .cs-tag { 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 0.72rem; 
+          font-weight: 600; 
+          padding: 0.35rem 0.85rem; 
+          border-radius: 999px; 
+          background: rgba(166, 124, 0, 0.1); 
+          color: #a67c00; 
+          border: 1px solid rgba(166, 124, 0, 0.25); 
+        }
+
+        /* LOGO BOX */
+        .cs-hero-logo-box {
+          background: #ffffff; 
+          padding: 2rem; 
+          border-radius: 16px;
+          box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
+          display: flex; 
+          justify-content: center; 
+          align-items: center;
+          border: 1px solid rgba(0, 0, 0, 0.05); 
+          max-width: 300px; 
+          margin: 0 auto;
+        }
+        .cs-hero-logo-box img { width: 100%; max-height: 150px; object-fit: contain; }
+
+        /* DASHBOARD SUMMARY (TOP GRID) */
+        .proc-dashboard-grid { 
+          display: grid; 
+          grid-template-columns: repeat(6, 1fr); 
+          gap: 1rem; 
+          padding: 1rem 0; 
+        }
+        .proc-stat-card { 
+          text-align: center; 
+          padding: 1rem; 
+          background: rgba(255, 255, 255, 0.1); 
+          border: 1px solid rgba(255, 255, 255, 0.15); 
+          border-radius: 8px; 
+        }
+        .proc-stat-value { 
+          display: block; 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 1.5rem; 
+          font-weight: 700; 
+          color: #a67c00; 
+          margin-bottom: 0.25rem; 
+        }
+        .proc-stat-label { 
+          display: block; 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 0.75rem; 
+          color: #cbd5e1; 
+          line-height: 1.3; 
+        }
+
+        /* GENERAL SECTION STYLES */
+        .section { padding: 5rem 0; }
+        .cs-content, .cs-stack, .cs-capabilities, .cs-role { border-bottom: 1px solid rgba(0, 0, 0, 0.05); background: transparent; }
+        .cs-objectives { 
+          background: radial-gradient(55% 45% at 20% 25%, rgba(255, 214, 165, 0.3), transparent 65%), 
+                      radial-gradient(50% 40% at 80% 30%, rgba(190, 255, 214, 0.3), transparent 65%), 
+                      rgba(255, 255, 255, 0.6); 
+          backdrop-filter: blur(10px); 
+        }
+        .cs-section-title { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: clamp(1.6rem, 3vw, 2rem); 
+          font-weight: 500; 
+          color: #000000; 
+          margin: 0 0 1.5rem; 
+          padding-bottom: 0.75rem; 
+          border-bottom: 2px solid #a67c00; 
+          display: inline-block; 
+          text-transform: none; 
+        }
+        .cs-section-title.text-center { 
+          display: block; 
+          border-bottom: none; 
+          text-align: center; 
+          margin: 0 auto 2rem; 
+          max-width: fit-content; 
+          border-bottom: 2px solid #a67c00; 
+        }
+        .cs-text { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 1.05rem; 
+          line-height: 1.75; 
+          color: #0a0a0a; 
+          margin-bottom: 1.25rem; 
+          text-transform: none; 
+        }
+        .cs-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+        /* BULLET LISTS */
+        .cs-bullet-list { list-style: none; padding: 0; margin: 0; }
+        .cs-bullet-list li { 
+          position: relative; 
+          padding-left: 1.25rem; 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 0.98rem; 
+          line-height: 1.6; 
+          color: #0a0a0a; 
+          margin-bottom: 0.75rem; 
+        }
+        .cs-bullet-list li::before { 
+          content: ""; 
+          position: absolute; 
+          left: 0; 
+          top: 0.55rem; 
+          width: 6px; 
+          height: 6px; 
+          border-radius: 50%; 
+          background: #a67c00; 
+        }
+
+        /* NOTE & PROVENANCE BOXES */
+        .proc-note-box { 
+          margin-top: 1.5rem; 
+          padding: 1.25rem; 
+          background: rgba(166, 124, 0, 0.05); 
+          border-left: 3px solid #a67c00; 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 0.9rem; 
+          line-height: 1.6; 
+          color: #0a0a0a; 
+          border-radius: 0 8px 8px 0; 
+        }
+        .proc-provenance-box { 
+          background: #ffffff; 
+          padding: 2rem; 
+          border-radius: 12px; 
+          border: 1px solid rgba(0, 0, 0, 0.08); 
+          box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.08); 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 0.95rem; 
+          line-height: 1.7; 
+        }
+
+        /* INTERACTIVE DASHBOARD */
+        .proc-dash-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; max-width: 1000px; margin: 0 auto 2rem; }
+        .proc-dash-panel { 
+          background: #ffffff; 
+          padding: 2rem; 
+          border-radius: 14px; 
+          box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.08); 
+          border: 1px solid rgba(0, 0, 0, 0.05); 
+        }
+        .proc-dash-panel h3 { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 1.2rem; 
+          font-weight: 600; 
+          color: #000; 
+          margin: 0 0 1.5rem; 
+        }
+        .proc-bar-row { margin: 1.25rem 0; }
+        .proc-bar-label { 
+          display: flex; 
+          justify-content: space-between; 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 0.85rem; 
+          color: #0a0a0a; 
+          margin-bottom: 0.5rem; 
+        }
+        .proc-bar-label b { color: #000; }
+        .proc-track { height: 10px; background: #edf0f5; border-radius: 8px; overflow: hidden; }
+        .proc-fill { height: 100%; border-radius: 8px; }
+        .proc-fill--over { background: #d94b4b; }
+        .proc-fill--under { background: #3c9b79; }
+        .proc-legend { 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 0.75rem; 
+          color: #64748b; 
+          margin-top: 1rem; 
+        }
+
+        .proc-insights-wrap { 
+          max-width: 1000px; 
+          margin: 0 auto; 
+          background: #ffffff; 
+          padding: 2rem; 
+          border-radius: 14px; 
+          box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.08); 
+          border: 1px solid rgba(0, 0, 0, 0.05); 
+        }
+        .proc-insights-wrap h3 { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 1.2rem; 
+          font-weight: 600; 
+          color: #000; 
+          margin: 0 0 1.5rem; 
+        }
+        .proc-insight { 
+          padding: 1rem 1.25rem; 
+          background: #f1f5ff; 
+          border-radius: 10px; 
+          margin-bottom: 1rem; 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 0.95rem; 
+          line-height: 1.6; 
+          color: #172033; 
+        }
+        .proc-insight:last-child { margin-bottom: 0; }
+
+        /* ARTEFACT CARDS */
+        .cs-artefact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+        .cs-artefact-card { 
+          display: flex; 
+          flex-direction: column; 
+          justify-content: space-between; 
+          height: 100%;
+          background: #ffffff; 
+          padding: 1.5rem; 
+          border: 1px solid rgba(0,0,0,0.08); 
+          border-radius: 12px;
+          box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05);
+        }
+        .cs-artefact-icon { 
+          width: 48px; 
+          height: 48px; 
+          display: flex; 
+          align-items: center; 
+          justify-content: center; 
+          font-size: 1.5rem; 
+          background: #f8fafc; 
+          border-radius: 10px; 
+          flex-shrink: 0; 
+        }
+        .cs-artefact-type { 
+          display: block; 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 0.7rem; 
+          font-weight: 700; 
+          text-transform: uppercase; 
+          color: #a67c00; 
+          letter-spacing: 0.1em; 
+          margin-bottom: 0.25rem; 
+        }
+        .cs-artefact-card h4 { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 1.1rem; 
+          font-weight: 600; 
+          color: #000000; 
+          margin: 0 0 0.35rem; 
+        }
+        .cs-artefact-card p { 
+          font-family: var(--font-serif, Georgia, serif); 
+          font-size: 0.85rem; 
+          line-height: 1.5; 
+          color: #64748b; 
+          margin: 0; 
+        }
+
+        /* SKILLS HEADINGS */
+        .proc-skill-heading { 
+          font-family: var(--font-sans, system-ui, sans-serif); 
+          font-size: 0.9rem; 
+          font-weight: 700; 
+          text-transform: uppercase; 
+          color: #64748b; 
+          border-bottom: 1px solid rgba(0, 0, 0, 0.1); 
+          padding-bottom: 0.5rem; 
+          margin-bottom: 1rem; 
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+          .cs-hero-content { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+          .cs-meta-tags { justify-content: center; }
+          .cs-grid-2 { grid-template-columns: 1fr; gap: 3rem; }
+          .proc-dashboard-grid { grid-template-columns: repeat(3, 1fr); }
+          .proc-dash-container { grid-template-columns: 1fr; }
+          .cs-artefact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+          .proc-dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+      `}</style>
+
       <Navigation />
       <main className="cs-page">
         {/* HERO */}
@@ -214,7 +556,7 @@ export default function ProcurementCaseStudy() {
             
             <div className="cs-artefact-grid">
               {ARTEFACTS.map((art, i) => (
-                <div key={i} className="cs-artefact-card" style={{ cursor: 'default', flexDirection: 'column' }}>
+                <div key={i} className="cs-artefact-card">
                   <div style={{ display: 'flex', gap: '1.25rem', width: '100%' }}>
                     <div className="cs-artefact-icon">{art.icon}</div>
                     <div>

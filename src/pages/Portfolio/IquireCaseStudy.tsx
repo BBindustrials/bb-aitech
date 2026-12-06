@@ -2,7 +2,6 @@
 import { Link } from 'react-router-dom';
 import Navigation from '../../components/layout/Navigation';
 import Footer from '../../components/layout/Footer';
-import './IquireCaseStudy.css';
 
 // Import screenshots
 import iquireHome from '../../assets/projects/iquire/home.png';
@@ -32,7 +31,6 @@ const SOLUTION_MAPPING = [
   { need: 'AI-generated CV assistance', response: 'Proposed AI assistance capability', status: 'Not Implemented' },
 ];
 
-// --- ARTEFACT EVIDENCE (Using Brand Logos) ---
 const ARTEFACTS = [
   { 
     title: 'Product Requirements Document', 
@@ -79,6 +77,102 @@ const ARTEFACTS = [
 export default function IquireCaseStudy() {
   return (
     <>
+      <style>{`
+        /* =========================================================
+           IQUIRE CASE STUDY STYLES
+           ========================================================= */
+        .cs-page {
+          background:
+            radial-gradient(55% 45% at 15% 20%, rgba(255, 214, 165, 0.2), transparent 62%),
+            radial-gradient(50% 40% at 85% 25%, rgba(190, 216, 255, 0.2), transparent 62%),
+            radial-gradient(60% 55% at 50% 100%, rgba(190, 255, 214, 0.2), transparent 62%),
+            #ffffff;
+          color: #0a0a0a;
+          min-height: 100vh;
+        }
+
+        /* HERO */
+        .cs-hero { position: relative; padding: clamp(4rem, 8vw, 6rem) 1.5rem clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+        .cs-hero-inner { max-width: 1100px; margin: 0 auto; }
+        .cs-back-link { display: inline-block; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.85rem; font-weight: 600; color: #64748b; text-decoration: none; margin-bottom: 2rem; transition: color 0.2s ease; }
+        .cs-back-link:hover { color: #a67c00; }
+        .cs-hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .cs-eyebrow { font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #a67c00; margin-bottom: 1rem; }
+        .cs-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; color: #000000; margin: 0 0 0.5rem; }
+        .cs-subtitle { font-family: var(--font-serif, Georgia, serif); font-size: 1.15rem; font-style: italic; color: #64748b; margin: 0 0 1.5rem; }
+        .cs-meta-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .cs-tag { font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(166, 124, 0, 0.1); color: #a67c00; border: 1px solid rgba(166, 124, 0, 0.25); }
+        .cs-live-btn { display: inline-flex; align-items: center; padding: 0.85rem 1.5rem; background: #000000; color: #ffffff; font-family: var(--font-sans, system-ui, sans-serif); font-weight: 600; font-size: 0.95rem; border-radius: 999px; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; }
+        .cs-live-btn:hover { background: #a67c00; transform: translateY(-2px); }
+        .cs-hero-images { position: relative; }
+        .cs-hero-img { border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.25); border: 1px solid rgba(0, 0, 0, 0.06); }
+        .cs-hero-img--main { width: 100%; height: auto; display: block; }
+        .cs-hero-img--floating { position: absolute; bottom: -30px; left: -40px; width: 60%; border-radius: 8px; box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.3); border: 1px solid rgba(0, 0, 0, 0.08); }
+
+        /* GENERAL SECTION STYLES */
+        .section { padding: 5rem 0; }
+        .cs-content, .cs-stack, .cs-capabilities, .cs-role { border-bottom: 1px solid rgba(0, 0, 0, 0.05); background: transparent; }
+        .cs-objectives { background: radial-gradient(55% 45% at 20% 25%, rgba(255, 214, 165, 0.3), transparent 65%), radial-gradient(50% 40% at 80% 30%, rgba(190, 255, 214, 0.3), transparent 65%), rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); }
+        .cs-section-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 500; color: #000000; margin: 0 0 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid #a67c00; display: inline-block; text-transform: none; }
+        .cs-section-title.text-center { display: block; border-bottom: none; text-align: center; margin: 0 auto 2rem; max-width: fit-content; border-bottom: 2px solid #a67c00; }
+        .cs-text { font-family: var(--font-serif, Georgia, serif); font-size: 1.05rem; line-height: 1.75; color: #0a0a0a; margin-bottom: 1.25rem; text-transform: none; }
+        .cs-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+        /* BULLET LISTS */
+        .cs-bullet-list { list-style: none; padding: 0; margin: 0; }
+        .cs-bullet-list li { position: relative; padding-left: 1.25rem; font-family: var(--font-serif, Georgia, serif); font-size: 0.98rem; line-height: 1.6; color: #0a0a0a; margin-bottom: 0.75rem; }
+        .cs-bullet-list li::before { content: ""; position: absolute; left: 0; top: 0.55rem; width: 6px; height: 6px; border-radius: 50%; background: #a67c00; }
+
+        /* TABLES */
+        .cs-table-wrapper { overflow-x: auto; background: #ffffff; border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.08); max-width: 900px; margin: 0 auto; }
+        .cs-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .cs-table th { background: #f8fafc; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: #64748b; padding: 1rem 1.25rem; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+        .cs-table td { padding: 1rem 1.25rem; font-family: var(--font-serif, Georgia, serif); font-size: 0.95rem; color: #0a0a0a; border-bottom: 1px solid rgba(0, 0, 0, 0.05); line-height: 1.5; }
+        .cs-table tr:last-child td { border-bottom: none; }
+        .cs-table tr:hover { background: rgba(166, 124, 0, 0.02); }
+        .cs-status { display: inline-block; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; color: #fff; }
+        .cs-status--live { background: #15803d; }
+        .cs-status--internal { background: #94a3b8; }
+
+        /* ARTEFACT GALLERY */
+        .cs-artefact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; max-width: 1000px; margin: 0 auto; }
+        .cs-artefact-card {
+          display: flex; align-items: flex-start; gap: 1.25rem; padding: 1.5rem;
+          background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 12px;
+          text-decoration: none; color: inherit; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.05);
+          transition: all 0.2s ease; position: relative;
+        }
+        .cs-artefact-card:hover { transform: translateY(-3px); border-color: #a67c00; box-shadow: 0 15px 30px -15px rgba(166, 124, 0, 0.15); }
+        .cs-artefact-icon { flex-shrink: 0; width: 48px; height: 48px; background: rgba(248, 250, 252, 1); border: 1px solid rgba(0, 0, 0, 0.05); border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .cs-artefact-icon img { width: 100%; height: 100%; object-fit: contain; }
+        .cs-artefact-type { display: block; font-family: var(--font-sans, system-ui, sans-serif); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: #a67c00; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+        .cs-artefact-card h4 { font-family: var(--font-serif, Georgia, serif); font-size: 1.1rem; font-weight: 600; color: #000000; margin: 0 0 0.35rem; }
+        .cs-artefact-card p { font-family: var(--font-serif, Georgia, serif); font-size: 0.85rem; line-height: 1.5; color: #64748b; margin: 0; }
+
+        /* CHIPS */
+        .cs-chip-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .cs-chip { font-family: var(--font-serif, Georgia, serif); font-size: 0.78rem; font-weight: 500; color: #0a0a0a; background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(166, 124, 0, 0.25); padding: 0.35rem 0.75rem; border-radius: 999px; white-space: nowrap; }
+        .cs-chip--tech { background: rgba(166, 124, 0, 0.1); border-color: rgba(166, 124, 0, 0.4); color: #7a5b00; font-weight: 600; }
+
+        /* ROLE GRID */
+        .cs-role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 900px; margin: 0 auto; }
+        .cs-role-item { background: #ffffff; padding: 1rem 1.5rem; border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.08); font-family: var(--font-serif, Georgia, serif); font-size: 0.95rem; color: #0a0a0a; display: flex; align-items: center; box-shadow: 0 4px 10px -5px rgba(0, 0, 0, 0.05); }
+        .cs-role-item::before { content: "✓"; color: #a67c00; font-weight: bold; margin-right: 0.75rem; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+          .cs-hero-content { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+          .cs-meta-tags { justify-content: center; }
+          .cs-hero-images { max-width: 600px; margin: 0 auto; }
+          .cs-grid-2 { grid-template-columns: 1fr; gap: 3rem; }
+          .cs-artefact-grid { grid-template-columns: 1fr; }
+          .cs-role-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+          .cs-hero-img--floating { left: -10px; bottom: -20px; }
+        }
+      `}</style>
+
       <Navigation />
       <main className="cs-page">
         {/* HERO */}
